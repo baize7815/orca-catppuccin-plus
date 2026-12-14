@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>项目与对话</title>
+    <link rel="stylesheet" href="./sidebar.css" />
+  </head>
+  <body>
+    <div class="sidebar">
+      <header class="topbar">
+        <button class="new-btn" id="btn-new-chat" type="button" title="在当前项目免弹窗新建工作区并启动默认智能体">
+          <svg class="ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 3.25v9.5M3.25 8h9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <span>新对话</span>
+        </button>
+        <div class="topbar-actions">
+          <button
+            class="icon-btn"
+            id="btn-toggle-left"
+            type="button"
+            title="收起/展开 Orca 原生左侧边栏"
+            aria-label="收起或展开 Orca 原生左侧边栏"
+          >
+            <svg class="ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="2" y="2.5" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.25" />
+              <path d="M6 2.75v10.5M10.8 6.2L8.9 8l1.9 1.8" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button
+            class="icon-btn"
+            id="btn-refresh"
+            type="button"
+            title="刷新列表"
+            aria-label="刷新列表"
+          >
+            <svg class="ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M13 8a5 5 0 1 1-1.35-3.42M13 2.75v2.5h-2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="search-wrap">
+        <svg class="search-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.25" stroke="currentColor" stroke-width="1.3" />
+          <path d="M10.2 10.2L13.4 13.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+        </svg>
+        <input
+          id="quick-input"
+          class="search-input"
+          type="text"
+          placeholder="搜索项目和对话…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="btn-quick-prompt" class="quick-send" type="button" hidden title="以输入的内容新建对话 (Ctrl+Enter)">
+          新建对话
+        </button>
+      </div>
+
+      <main class="scroll" id="list-root">
+        <div class="empty-hint">正在加载项目与对话…</div>
+      </main>
+    </div>
+
+    <div id="ctx-menu" class="ctx-menu" role="menu" hidden></div>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+      <span id="toast-msg" class="toast-msg"></span>
+      <button id="toast-undo" class="toast-undo" type="button" hidden>撤销</button>
+    </div>
+
+    <script type="module" src="./sidebar.js"></script>
+  </body>
+</html>

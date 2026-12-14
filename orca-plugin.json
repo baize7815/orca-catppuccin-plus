@@ -1,0 +1,206 @@
+{
+  "manifestVersion": 2,
+  "id": "catppuccin-plus",
+  "publisher": "baize7815",
+  "name": "Catppuccin Plus",
+  "version": "2.1.0",
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.mjs",
+  "description": "Catppuccin 主题与紧凑的项目、工作区侧边栏，支持快速新建、自动命名及工作区管理。",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.259"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "catppuccin-mocha",
+        "title": "Catppuccin Mocha",
+        "path": "themes/mocha.json"
+      },
+      {
+        "id": "catppuccin-macchiato",
+        "title": "Catppuccin Macchiato",
+        "path": "themes/macchiato.json"
+      },
+      {
+        "id": "catppuccin-frappe",
+        "title": "Catppuccin Frappé",
+        "path": "themes/frappe.json"
+      },
+      {
+        "id": "catppuccin-latte",
+        "title": "Catppuccin Latte",
+        "path": "themes/latte.json"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "catppuccin-macchiato",
+        "title": "Catppuccin Macchiato",
+        "path": "terminal/macchiato.json"
+      },
+      {
+        "id": "catppuccin-frappe",
+        "title": "Catppuccin Frappé",
+        "path": "terminal/frappe.json"
+      }
+    ],
+    "panels": [
+      {
+        "id": "sidebar",
+        "title": "项目与对话",
+        "icon": "layers",
+        "entry": "panel/index.html",
+        "ui": "html"
+      }
+    ],
+    "commands": [
+      {
+        "id": "sidebar.show",
+        "title": "Catppuccin: 打开紧凑项目与对话侧边栏",
+        "when": "global"
+      },
+      {
+        "id": "workspace.quickCreate",
+        "title": "Catppuccin: 免弹窗新建工作区（默认启动 Pi）",
+        "when": "global"
+      },
+      {
+        "id": "sidebar.toggleLeft",
+        "title": "Catppuccin: 显示/隐藏原生左侧边栏",
+        "when": "global"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "quick-new",
+        "text": "新工作区",
+        "icon": "add",
+        "tone": "accent",
+        "tooltip": "免弹窗秒建工作区并启动默认智能体（Pi）",
+        "command": "workspace.quickCreate"
+      }
+    ],
+    "events": [
+      {
+        "on": "workspace.created"
+      },
+      {
+        "on": "workspace.removed"
+      },
+      {
+        "on": "workspace.changed"
+      },
+      {
+        "on": "agent.status.changed"
+      }
+    ],
+    "settings": [
+      {
+        "key": "defaultAgent",
+        "title": "免弹窗新建工作区时默认启动的智能体",
+        "description": "在紧凑侧边栏点「+」或状态栏「新工作区」时自动启动的智能体。",
+        "type": "string",
+        "default": "pi",
+        "enum": [
+          "pi",
+          "claude",
+          "codex",
+          "antigravity",
+          "gemini",
+          "opencode",
+          "qwen-code",
+          "kimi",
+          "cursor",
+          "none"
+        ],
+        "enumLabels": [
+          "Pi (默认)",
+          "Claude Code",
+          "Codex",
+          "Antigravity",
+          "Gemini CLI",
+          "OpenCode",
+          "Qwen Code",
+          "Kimi",
+          "Cursor",
+          "不自动启动智能体"
+        ]
+      },
+      {
+        "key": "agentSurface",
+        "title": "智能体启动界面",
+        "description": "自动启动智能体时使用的界面模式（默认使用原生聊天界面 Chat；若目标智能体不支持 Chat，Orca 会自动回退终端）。",
+        "type": "string",
+        "default": "chat",
+        "enum": [
+          "chat",
+          "auto",
+          "terminal"
+        ],
+        "enumLabels": [
+          "原生聊天界面 (Chat，默认)",
+          "跟随 Orca 全局设置 (Chat / CLI)",
+          "终端命令行 (CLI)"
+        ]
+      },
+      {
+        "key": "autoRename",
+        "title": "第一个问题自动命名工作区",
+        "description": "新建工作区后自动监听用户的第一个实质问题并重命名工作区（自动跳过早安/你好等纯寒暄，且绝不覆盖已手动改名的工作区）。",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "autoRenameNative",
+        "title": "对原生创建的工作区也启用首问自动命名",
+        "description": "开启后，即使通过 Orca 原生按钮新建且未自定义名称的工作区，也会在提出第一个问题后自动命名。",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "maxTitleLength",
+        "title": "自动命名最大字数",
+        "description": "根据第一个问题自动生成工作区名称时保留的最大字符数。",
+        "type": "integer",
+        "default": 26,
+        "minimum": 10,
+        "maximum": 60
+      },
+      {
+        "key": "recentLimit",
+        "title": "「最近」列表显示条数",
+        "description": "紧凑侧边栏下方「最近」分组最多显示的对话/工作区条目数。",
+        "type": "integer",
+        "default": 20,
+        "minimum": 5,
+        "maximum": 80
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    },
+    {
+      "kind": "agent:read"
+    },
+    {
+      "kind": "agent:launch"
+    },
+    {
+      "kind": "terminal:read"
+    },
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "settings:own"
+    }
+  ]
+}
